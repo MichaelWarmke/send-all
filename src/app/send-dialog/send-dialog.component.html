@@ -1,0 +1,85 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2>Select Items to Send</h2>
+    <button class="close-btn" (click)="onCancel()" title="Close">×</button>
+  </div>
+  
+  <div class="dialog-body">
+    <div class="list-header-row">
+      <div class="col-item header-checkbox-col">
+        <div class="status-wrapper">
+          <input type="checkbox" [formControl]="selectAllControl" title="Select All">
+        </div>
+        <span class="item-name" style="font-weight: bold;">Item</span>
+      </div>
+      <div class="col-status">Status/Error</div>
+    </div>
+
+    <form [formGroup]="form">
+      <ul class="item-list">
+        <li *ngFor="let item of items" class="item-group">
+          <div class="item-row">
+            <div class="col-item">
+              <ng-container *ngTemplateOutlet="statusControl; context: {$implicit: item}"></ng-container>
+              <span class="item-name">{{ item.name }}</span>
+            </div>
+            <div class="col-status">
+              <div *ngIf="item.status === 'error'" class="error-tooltip-container">
+                <span class="error-text">Failed</span>
+                <div class="error-tooltip">{{ item.errorMessage }}</div>
+              </div>
+              <div *ngIf="item.disabled" class="disabled-text">
+                {{ item.disabledReason }}
+              </div>
+            </div>
+          </div>
+          
+          <ul *ngIf="item.children?.length" class="sub-item-list">
+            <li *ngFor="let child of item.children" class="sub-item-row">
+              <div class="col-item">
+                <ng-container *ngTemplateOutlet="statusControl; context: {$implicit: child}"></ng-container>
+                <span class="item-name">{{ child.name }}</span>
+              </div>
+              <div class="col-status">
+                <div *ngIf="child.status === 'error'" class="error-tooltip-container">
+                  <span class="error-text">Failed</span>
+                  <div class="error-tooltip">{{ child.errorMessage }}</div>
+                </div>
+                <div *ngIf="child.disabled" class="disabled-text">
+                  {{ child.disabledReason }}
+                </div>
+                <div *ngIf="!child.disabled && item.disabled" class="disabled-text">
+                  Parent: {{ item.disabledReason }}
+                </div>
+              </div>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </form>
+  </div>
+  
+  <div class="dialog-footer">
+    <button (click)="onCancel()" [disabled]="isProcessing" class="btn btn-secondary">Cancel</button>
+    <button (click)="onSend()" [disabled]="isProcessing" class="btn btn-primary">Send</button>
+  </div>
+</div>
+
+<ng-template #statusControl let-item>
+  <div class="status-wrapper">
+    <!-- If status is idle or pending (waiting to be processed), show checkbox -->
+    <!-- Note: form control handles disabled state automatically when form.disable() is called -->
+    <ng-container *ngIf="item.status === 'idle' || item.status === 'pending'">
+      <input type="checkbox" [formControl]="getControl(item.id)">
+    </ng-container>
+    
+    <!-- Sending Spinner -->
+    <span *ngIf="item.status === 'sending'" class="spinner" title="Sending..."></span>
+    
+    <!-- Success Check -->
+    <span *ngIf="item.status === 'success'" class="icon-success" title="Sent">✓</span>
+    
+    <!-- Error X -->
+    <span *ngIf="item.status === 'error'" class="icon-error" title="Failed">✗</span>
+  </div>
+</ng-template>

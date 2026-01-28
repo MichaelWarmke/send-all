@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "outputDirectory": "dist/send-all-app/browser",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

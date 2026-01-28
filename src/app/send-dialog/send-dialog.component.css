@@ -1,0 +1,257 @@
+.dialog-container {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 700px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin: 40px auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.dialog-header {
+  padding: 16px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #212529;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.close-btn:hover {
+  color: #000;
+}
+
+.dialog-body {
+  padding: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.select-all-container {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.list-header-row {
+  display: flex;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-weight: 600;
+  color: #495057;
+  font-size: 14px;
+}
+
+.header-checkbox-col {
+  /* No special styles needed, just inherits col-item flex behavior */
+}
+
+.col-item {
+  flex: 2; /* Increased flex ratio to push status closer if needed, or just let them share space */
+  display: flex;
+  align-items: center;
+  min-width: 0; /* Prevent overflow */
+}
+
+.col-status {
+  flex: 1; /* Changed from fixed width to flex */
+  padding-left: 10px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+}
+
+/* Tooltip Styles */
+.error-tooltip-container {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+}
+
+.error-tooltip {
+  visibility: hidden;
+  width: 200px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Position above */
+  left: 50%;
+  margin-left: -100px; /* Center */
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.error-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%; /* At the bottom of the tooltip */
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #333 transparent transparent transparent;
+}
+
+.error-tooltip-container:hover .error-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.error-text {
+  color: #dc3545;
+}
+
+.disabled-text {
+  color: #999;
+  font-style: italic;
+  font-size: 13px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  margin-right: 12px;
+}
+
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sub-item-list {
+  list-style: none;
+  padding: 0;
+  padding-left: 28px;
+  margin: 0;
+}
+
+.item-group {
+  margin-bottom: 4px;
+}
+
+.item-row, .sub-item-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.status-wrapper {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.item-name {
+  font-size: 15px;
+  color: #495057;
+}
+
+.dialog-footer {
+  padding: 16px;
+  border-top: 1px solid #dee2e6;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  background: #f8f9fa;
+}
+
+.btn {
+  padding: 8px 20px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-secondary {
+  background: #fff;
+  border-color: #ced4da;
+  color: #495057;
+}
+
+.btn-secondary:hover {
+  background: #e9ecef;
+}
+
+.btn-primary {
+  background: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+  background: #0b5ed7;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #0d6efd;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.icon-success {
+  color: #198754;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.icon-error {
+  color: #dc3545;
+  font-weight: bold;
+  font-size: 18px;
+}
